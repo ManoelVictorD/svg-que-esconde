@@ -13,7 +13,7 @@ import { randomUUID } from 'node:crypto';
 import type { EstadoSalvo as Estado } from './validate';
 import { estadoSchema, migrarEstado } from './validate';
 
-export const LIMITE_ESTADO_BYTES = 64 * 1024 * 1024;
+const LIMITE_ESTADO_BYTES = 64 * 1024 * 1024;
 
 export interface EstadoIlegivel {
   svgQueEscondeEstadoIlegivel: true;
@@ -24,7 +24,7 @@ export interface EstadoIlegivel {
 // original, criada ANTES de qualquer sobrescrita (auditoria 17/12).
 // COPYFILE_EXCL: nunca sobrescreve backup existente nem segue destino
 // plantado entre a escolha do nome e a cópia (CWE-367).
-export function guardarBackupIlegivel(caminho: string): string {
+function guardarBackupIlegivel(caminho: string): string {
   const carimbo = new Date().toISOString().replace(/[:.]/g, '-');
   const destino = `${caminho}.ilegivel-${carimbo}-${randomUUID()}.bak`;
   try {
@@ -38,7 +38,7 @@ export function guardarBackupIlegivel(caminho: string): string {
 // Leitura por descritor único: fstat e leitura sobre o MESMO fd, sem
 // checagem por caminho antes de abrir (js/file-system-race) e sem ler
 // arquivo acima do teto para a memória.
-export function lerEstadoBruto(caminho: string): string | null {
+function lerEstadoBruto(caminho: string): string | null {
   let fd: number;
   try {
     fd = openSync(caminho, 'r');
@@ -129,7 +129,7 @@ export function salvarEstadoArquivo(caminho: string, estado: unknown): boolean {
  * atual fica intacto. O estado atual ilegível ganha quarentena
  * datada antes de ser substituído pelo restaurado.
  */
-export function restaurarBackupArquivo(caminho: string, backup: string): boolean {
+function restaurarBackupArquivo(caminho: string, backup: string): boolean {
   let bruto: string | null;
   try {
     bruto = lerEstadoBruto(backup);

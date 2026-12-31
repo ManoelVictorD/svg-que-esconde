@@ -88,19 +88,14 @@ try {
   await page.goto(url, { waitUntil: 'load', timeout: timeoutMs });
   await page.waitForTimeout(1200);
 
-  // 1. Exemplo sintético abre com a credencial em desvio grave.
+  // 1. Exemplo suspeito sintético denuncia o arquivo.
   await page.getByRole('heading', { name: /SVG Que Esconde/ }).waitFor({ timeout: 20000 });
-  await page.getByText(/credencial\(is\) com desvio/).first().waitFor({ timeout: 20000 });
-  await page.getByText(/desvio grave, apurar já/).first().waitFor({ timeout: 20000 });
+  await page.getByRole('button', { name: 'Exemplo suspeito' }).click();
+  await page.getByText(/Perigosos/).first().waitFor({ timeout: 20000 });
 
-  // 2. Importa CSV do log.
-  await page.getByRole('button', { name: 'Importar CSV' }).click();
-  await page.getByText(/Log importado: 1 consultas/).waitFor({ timeout: 20000 });
-
-  // 3. Checklist de resposta e relatório de prova.
-  await page.getByText(/Checklist de resposta/).first().waitFor({ timeout: 20000 });
-  await page.getByRole('button', { name: 'Relatório de prova' }).click();
-  await page.getByText(/relatório de prova de auditoria/).first().waitFor({ timeout: 20000 });
+  // 2. Exemplo limpo e conteúdo colado.
+  await page.getByRole('button', { name: 'Exemplo limpo' }).click();
+  await page.getByText(/Limpos/).first().waitFor({ timeout: 20000 });
   await page.waitForTimeout(500);
 } catch (error) {
   addFinding('console-check', 'error', `Falha na interação: ${error}`);

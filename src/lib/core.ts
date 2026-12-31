@@ -4,7 +4,7 @@
 // npm, com assinatura forjada em nome da Microsoft (Phoenix Security,
 // 21/12/2026). Logo nao pesa dezenas de MB: tamanho, entropia e
 // conteudo embutido denunciam antes de qualquer execucao.
-export interface Achado { nivel: "critico" | "alto" | "medio" | "info"; titulo: string; detalhe: string }
+interface Achado { nivel: "critico" | "alto" | "medio" | "info"; titulo: string; detalhe: string }
 export interface RelatorioSvg {
   nome: string; bytes: number; veredito: "limpo" | "suspeito" | "perigoso";
   pontos: number; achados: Achado[]; maiorBlocoBase64: number; entropiaMaxima: number;
