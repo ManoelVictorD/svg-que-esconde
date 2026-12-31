@@ -133,7 +133,7 @@ try {
     // Data congelada: a contagem regressiva do prazo não pode quebrar a baseline.
     await page.clock.install({ time: new Date("2026-12-18T12:00:00-03:00") });
     await page.goto(base, { waitUntil: "networkidle", timeout: 30000 });
-    await page.waitForTimeout(800);
+    await page.waitForTimeout(2000);
     const loadMs = Date.now() - started;
 
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -162,7 +162,7 @@ try {
       await document.fonts.ready;
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
     });
-    await page.waitForTimeout(800);
+    await page.waitForTimeout(2000);
     const shot = await page.screenshot({ animations: "disabled" });
     if (process.argv.includes("--update-baseline")) {
       mkdirSync(join(process.cwd(), "tests/visual"), { recursive: true });
@@ -199,7 +199,7 @@ try {
     page.on("pageerror", (erro) => mensagens.push(`pageerror: ${erro.message}`));
     await page.clock.install({ time: new Date("2026-12-18T12:00:00-03:00") });
     await page.goto(base, { waitUntil: "networkidle", timeout: 30000 });
-    await page.waitForTimeout(800);
+    await page.waitForTimeout(2000);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     if (overflow > 0) throw new Error(`overflow horizontal de ${overflow}px em ${viewport.nome} (${viewport.width}×${viewport.height})`);
     if (mensagens.length) throw new Error(`console não silencioso em ${viewport.nome}: ${mensagens.join("; ")}`);

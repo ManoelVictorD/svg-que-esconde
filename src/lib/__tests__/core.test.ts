@@ -38,3 +38,17 @@ describe('scanner SVG', () => {
     expect(gerarRelatorioTexto(lote)).toContain('SVG QUE ESCONDE');
   });
 });
+
+describe('scanner SVG bordas', () => {
+  it('assinatura em arquivo grande e peso sem desenho', () => {
+    const r = analisarSvg('logo.svg', '<svg><!-- Microsoft signature --></svg>', 600 * 1024);
+    expect(r.achados.some((a) => a.titulo.includes('assinatura'))).toBe(true);
+    expect(r.achados.some((a) => a.titulo.includes('Peso sem desenho'))).toBe(true);
+  });
+  it('base64 invalido nao quebra e ELF e detectado', () => {
+    const elf = btoa('\x7fELF' + 'x'.repeat(300));
+    const r = analisarSvg('logo.svg', `<svg>${'!'.repeat(250)}<image href="data:image/png;base64,${elf}"/></svg>`);
+    expect(r.achados.some((a) => a.titulo.includes('Executavel Linux'))).toBe(true);
+    expect(analisarSvg('x.svg', null as unknown as string).veredito).not.toBe('limpo');
+  });
+});
