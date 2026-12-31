@@ -129,6 +129,11 @@ try {
         bytes += cabecalho !== undefined ? Number(cabecalho) : (await response.body()).length;
       } catch { /* corpo indisponível */ }
     });
+    await page.addInitScript((css) => {
+      const estilo = document.createElement("style");
+      estilo.textContent = css;
+      document.addEventListener("DOMContentLoaded", () => document.head.appendChild(estilo));
+    }, estiloFonte);
     const started = Date.now();
     // Data congelada: a contagem regressiva do prazo não pode quebrar a baseline.
     await page.clock.install({ time: new Date("2026-12-18T12:00:00-03:00") });
@@ -153,7 +158,6 @@ try {
     if (bytes > BUDGET_BYTES) throw new Error(`budget de bytes estourado: ${bytes} > ${BUDGET_BYTES}`);
     if (loadMs > BUDGET_MS) throw new Error(`budget de load estourado: ${loadMs}ms > ${BUDGET_MS}ms`);
 
-    await page.addStyleTag({ content: estiloFonte });
     await page.evaluate(async () => {
       // Espera ativa: capturar antes da fonte trocar muda a quebra de
       // linha (ch da fonte de reserva difere) e oscila a baseline.
