@@ -154,8 +154,11 @@ try {
     if (loadMs > BUDGET_MS) throw new Error(`budget de load estourado: ${loadMs}ms > ${BUDGET_MS}ms`);
 
     await page.addStyleTag({ content: estiloFonte });
-    await page.evaluate(async () => { await document.fonts.ready; });
-    await page.waitForTimeout(300);
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    });
+    await page.waitForTimeout(800);
     const shot = await page.screenshot({ animations: "disabled" });
     if (process.argv.includes("--update-baseline")) {
       mkdirSync(join(process.cwd(), "tests/visual"), { recursive: true });
