@@ -104,7 +104,6 @@ const base = `http://127.0.0.1:${server.address().port}/`;
 let browser;
 try {
   browser = await chromium.launch({ executablePath: findChrome(), args: ["--no-sandbox"] });
-  const fonte = (nome) => readFileSync(join(process.cwd(), "tests/visual", nome)).toString("base64");
   // Sem troca de fonte no gate: a injecao de @font-face oscilava entre
   // aplicada e reserva entre viewports e quebrava a baseline. A fonte
   // do sistema do runner e deterministica; baseline e canonica do CI.
