@@ -155,11 +155,18 @@ try {
 
     await page.addStyleTag({ content: estiloFonte });
     await page.evaluate(async () => {
-      await Promise.all([
-        document.fonts.load('400 16px "FonteElevacao"'),
-        document.fonts.load('700 16px "FonteElevacao"'),
-      ]);
-      await document.fonts.ready;
+      // Espera ativa: capturar antes da fonte trocar muda a quebra de
+      // linha (ch da fonte de reserva difere) e oscila a baseline.
+      for (let tentativa = 0; tentativa < 50; tentativa++) {
+        await Promise.all([
+          document.fonts.load('400 16px "FonteElevacao"'),
+          document.fonts.load('700 16px "FonteElevacao"'),
+        ]);
+        await document.fonts.ready;
+        if (document.fonts.check('400 16px "FonteElevacao"') && document.fonts.check('700 16px "FonteElevacao"')) break;
+        await new Promise((r) => setTimeout(r, 200));
+      }
+      if (!document.fonts.check('400 16px "FonteElevacao"')) throw new Error("fonte do gate visual nao carregou");
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
     });
     await page.waitForTimeout(2000);
