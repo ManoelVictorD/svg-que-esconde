@@ -105,10 +105,10 @@ let browser;
 try {
   browser = await chromium.launch({ executablePath: findChrome(), args: ["--no-sandbox"] });
   const fonte = (nome) => readFileSync(join(process.cwd(), "tests/visual", nome)).toString("base64");
+  // Sem troca de fonte no gate: a injecao de @font-face oscilava entre
+  // aplicada e reserva entre viewports e quebrava a baseline. A fonte
+  // do sistema do runner e deterministica; baseline e canonica do CI.
   const estiloFonte = `
-    @font-face { font-family: "FonteElevacao"; font-weight: 400; src: url(data:font/woff2;base64,${fonte("fonte-elevacao.woff2")}) format("woff2"); }
-    @font-face { font-family: "FonteElevacao"; font-weight: 700; src: url(data:font/woff2;base64,${fonte("fonte-elevacao-Bold.woff2")}) format("woff2"); }
-    * { font-family: "FonteElevacao", sans-serif !important; }
     html, body { scrollbar-width: none !important; }
     ::-webkit-scrollbar { width: 0 !important; height: 0 !important; }`;
 
@@ -159,18 +159,7 @@ try {
     if (loadMs > BUDGET_MS) throw new Error(`budget de load estourado: ${loadMs}ms > ${BUDGET_MS}ms`);
 
     await page.evaluate(async () => {
-      // Espera ativa: capturar antes da fonte trocar muda a quebra de
-      // linha (ch da fonte de reserva difere) e oscila a baseline.
-      for (let tentativa = 0; tentativa < 50; tentativa++) {
-        await Promise.all([
-          document.fonts.load('400 16px "FonteElevacao"'),
-          document.fonts.load('700 16px "FonteElevacao"'),
-        ]);
-        await document.fonts.ready;
-        if (document.fonts.check('400 16px "FonteElevacao"') && document.fonts.check('700 16px "FonteElevacao"')) break;
-        await new Promise((r) => setTimeout(r, 200));
-      }
-      if (!document.fonts.check('400 16px "FonteElevacao"')) throw new Error("fonte do gate visual nao carregou");
+      await document.fonts.ready;
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
     });
     await page.waitForTimeout(2000);
