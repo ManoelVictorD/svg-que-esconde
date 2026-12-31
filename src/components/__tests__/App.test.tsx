@@ -43,7 +43,7 @@ describe('App fluxo completo', () => {
   });
   it('arquivos escolhidos sao varridos', async () => {
     render(<App />);
-    const arquivo = new File(['<svg viewBox="0 0 1 1"></svg>'], 'logo.svg', { type: 'image/svg+xml' });
+    const arquivo = { name: 'logo.svg', size: 28, text: async () => '<svg viewBox="0 0 1 1"></svg>', slice: () => ({ text: async () => '<svg viewBox="0 0 1 1"></svg>' }) };
     const entrada = document.getElementById('arquivos') as HTMLInputElement;
     fireEvent.change(entrada, { target: { files: [arquivo] } });
     expect(await screen.findByText(/1 arquivo\(s\) varridos/)).toBeInTheDocument();
