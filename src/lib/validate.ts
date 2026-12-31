@@ -9,7 +9,3 @@ export function migrarEstado(bruto: unknown): EstadoSalvo | null {
   const parsed = estadoSchema.safeParse(bruto);
   return parsed.success ? parsed.data : null;
 }
-function importarJSON(texto: string): EstadoSalvo | null {
-  if (typeof texto !== 'string' || texto.length > 5_000_000) return null;
-  try { return migrarEstado(JSON.parse(texto)); } catch { return null; }
-}

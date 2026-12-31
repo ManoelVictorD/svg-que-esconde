@@ -120,29 +120,3 @@ export function salvarEstadoArquivo(caminho: string, estado: unknown): boolean {
   escreverAtomico(caminho, conteudo);
   return true;
 }
-
-/**
- * Drill de rollback (camada 39 da matriz): restaura o estado a partir
- * de uma cópia de quarentena ou exportação anterior. O backup é lido
- * com o mesmo teto, migrado e revalidado antes de qualquer escrita;
- * backup inválido, ausente ou acima do teto devolve false e o estado
- * atual fica intacto. O estado atual ilegível ganha quarentena
- * datada antes de ser substituído pelo restaurado.
- */
-function restaurarBackupArquivo(caminho: string, backup: string): boolean {
-  let bruto: string | null;
-  try {
-    bruto = lerEstadoBruto(backup);
-  } catch {
-    return false;
-  }
-  if (bruto === null) return false;
-  let restaurado: Estado | null;
-  try {
-    restaurado = migrarEstado(JSON.parse(bruto));
-  } catch {
-    return false;
-  }
-  if (!restaurado) return false;
-  return salvarEstadoArquivo(caminho, restaurado);
-}
