@@ -155,6 +155,10 @@ try {
 
     await page.addStyleTag({ content: estiloFonte });
     await page.evaluate(async () => {
+      await Promise.all([
+        document.fonts.load('400 16px "FonteElevacao"'),
+        document.fonts.load('700 16px "FonteElevacao"'),
+      ]);
       await document.fonts.ready;
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
     });

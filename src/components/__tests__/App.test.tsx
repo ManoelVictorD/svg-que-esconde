@@ -49,3 +49,13 @@ describe('App fluxo completo', () => {
     expect(await screen.findByText(/1 arquivo\(s\) varridos/)).toBeInTheDocument();
   });
 });
+
+describe('App erro de leitura', () => {
+  it('arquivo ilegivel mostra erro sem quebrar', async () => {
+    render(<App />);
+    const arquivo = { name: 'logo.svg', size: 10, text: async () => { throw new Error('sem permissao'); }, slice: () => ({ text: async () => { throw new Error('sem permissao'); } }) };
+    const entrada = document.getElementById('arquivos') as HTMLInputElement;
+    fireEvent.change(entrada, { target: { files: [arquivo] } });
+    expect(await screen.findByRole('alert')).toHaveTextContent('Não consegui ler');
+  });
+});
