@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import App from '../../App';
 
 beforeEach(() => { window.localStorage.clear(); });
@@ -21,5 +21,31 @@ describe('App SVG Que Esconde', () => {
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: 'Varrer conteúdo colado' }));
     expect(screen.getByRole('alert')).toHaveTextContent('Cole o conteúdo');
+  });
+});
+
+describe('App fluxo completo', () => {
+  it('conteudo colado suspeito e exportacao', () => {
+    const criarUrl = vi.fn(() => 'blob:teste');
+    const revogarUrl = vi.fn();
+    URL.createObjectURL = criarUrl;
+    URL.revokeObjectURL = revogarUrl;
+    render(<App />);
+    fireEvent.change(screen.getByLabelText(/Ou cole o conteúdo/), {
+      target: { value: '<svg><script>alert(1)</script></svg>' },
+    });
+    fireEvent.change(screen.getByLabelText(/Nome do arquivo colado/), { target: { value: '' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Varrer conteúdo colado' }));
+    expect(screen.getByText(/Conteúdo colado varrido/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Exportar relatório' }));
+    expect(criarUrl).toHaveBeenCalled();
+    expect(screen.getByText(/Relatório exportado/)).toBeInTheDocument();
+  });
+  it('arquivos escolhidos sao varridos', async () => {
+    render(<App />);
+    const arquivo = new File(['<svg viewBox="0 0 1 1"></svg>'], 'logo.svg', { type: 'image/svg+xml' });
+    const entrada = document.getElementById('arquivos') as HTMLInputElement;
+    fireEvent.change(entrada, { target: { files: [arquivo] } });
+    expect(await screen.findByText(/1 arquivo\(s\) varridos/)).toBeInTheDocument();
   });
 });
