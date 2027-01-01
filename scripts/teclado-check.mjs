@@ -27,7 +27,13 @@ for (const css of ['elevacao-a11y.css', 'dist/elevacao-a11y.css', 'docs/elevacao
   if (texto !== null) html += texto;
 }
 const erros = [];
-if (!/<a[^>]+class="[^"]*skip-link/.test(html)) erros.push('sem ancora skip link');
+// Skip link unico: conta no HTML servido e no App (o link vive no App,
+// apontando para #conteudo). Duplicado sobreposto reprova, nao so ausente.
+const appFonte = lerArquivo('src/App.tsx') ?? '';
+const skipLinks = (html.match(/<a[^>]+class(?:Name)?="[^"]*skip-link/g) ?? []).length
+  + (appFonte.match(/<a[^>]+className="[^"]*skip-link/g) ?? []).length;
+if (skipLinks === 0) erros.push('sem ancora skip link');
+if (skipLinks > 1) erros.push(`skip link duplicado: ${skipLinks} ancoras`);
 if (!html.includes(':focus-visible')) erros.push('sem foco visivel');
 if (!html.includes('prefers-reduced-motion')) erros.push('sem movimento reduzido');
 const focaveis = [...html.matchAll(/<(a|button|input|select|textarea)\b[^>]*>/gi)]

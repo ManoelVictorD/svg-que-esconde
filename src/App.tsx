@@ -82,7 +82,7 @@ export default function App() {
         </p>
         <p className="caso">Fonte do caso: {FRESCOR.fonte}. Coletado em 31/12/2026, válido até 31/03/2027.</p>
       </header>
-      <main id="conteudo">
+      <main id="conteudo" tabIndex={-1}>
         <section className="painel" aria-labelledby="titulo-varrer">
           <h2 id="titulo-varrer">Varrer arquivos</h2>
           <div className="controles">
