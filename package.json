@@ -86,7 +86,7 @@
   "desktopName": "SVG Que Esconde",
   "devDependencies": {
     "@eslint/js": "9.39.2",
-    "@stryker-mutator/core": "10.1.1",
+    "@stryker-mutator/core": "10.2.0",
     "@stryker-mutator/vitest-runner": "10.1.1",
     "@testing-library/dom": "10.4.2",
     "@testing-library/jest-dom": "6.9.1",
