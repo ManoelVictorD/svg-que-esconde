@@ -18,6 +18,7 @@ export default function App() {
   const [relatorios, setRelatorios] = useState<RelatorioSvg[]>([]);
   const [mensagem, setMensagem] = useState('');
   const [erro, setErro] = useState('');
+  const [carregando, setCarregando] = useState(false);
   const [texto, setTexto] = useState('');
   const [nomeTexto, setNomeTexto] = useState('colado.svg');
   const resumo = useMemo(() => ({
@@ -30,6 +31,7 @@ export default function App() {
   async function aoEscolherArquivos(lista: FileList | null) {
     if (!lista || lista.length === 0) return;
     setErro('');
+    setCarregando(true);
     try {
       const arquivos = await Promise.all(Array.from(lista).slice(0, 200).map(async (arquivo) => ({
         nome: arquivo.name,
@@ -40,6 +42,8 @@ export default function App() {
       setMensagem(`${arquivos.length} arquivo(s) varridos nesta máquina, sem executar nada.`);
     } catch {
       setErro('Não consegui ler um dos arquivos. Confira a permissão e tente de novo.');
+    } finally {
+      setCarregando(false);
     }
   }
   function analisarTexto() {
@@ -65,7 +69,7 @@ export default function App() {
     setMensagem('Relatório exportado em texto.');
   }
   return (
-    <div className="app">
+    <div className="app" aria-busy={carregando}>
       <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
       <header className="topo">
         <p className="kicker">Varredura local de ativos vetoriais</p>
@@ -99,7 +103,8 @@ export default function App() {
               placeholder="<svg ...>...</svg>" />
           </div>
           <button type="button" className="primario" onClick={analisarTexto}>Varrer conteúdo colado</button>
-          {mensagem ? <p role="status" className="mensagem">{mensagem}</p> : null}
+          {carregando ? <p className="carregando" role="status">Carregando e varrendo os arquivos nesta máquina…</p> : null}
+      {mensagem ? <p role="status" className="mensagem">{mensagem}</p> : null}
           {erro ? <p role="alert" className="erro">{erro}</p> : null}
         </section>
         <section className="painel" aria-labelledby="titulo-resultado">

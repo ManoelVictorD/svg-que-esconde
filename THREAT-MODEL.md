@@ -13,3 +13,7 @@ Arquivos do projeto varridos, relatório e a garantia de nunca executar o ativo 
 - **Canário:** URL abaixo nunca acessada pelo projeto.
 
 - **Canary token (A49) plantado em 31/12/2026:** https://mpxm6i1hzbolb75lvtbncis44.canarytokens.com/
+
+## Matriz de testes A65 (correcao 31/12/2026)
+
+Camadas de teste: unidade do nucleo de varredura, integracao do App, estados carregando, vazio e erro, dados extremos (SVG gigante, entropia alta, assinatura forjada), acessibilidade com axe, regressao visual em tres larguras, console silencioso, cobertura com threshold, mutacao, fuzz, performance com orcamento, SAST, segredos, dependencias e frescor da fonte CryRaster. Comando local: `npm test`.

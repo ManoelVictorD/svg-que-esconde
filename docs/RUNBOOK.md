@@ -1,66 +1,30 @@
-# SVG Que Esconde: operação do aplicativo
+# Runbook da varredura local de SVG
 
-Aplicativo desktop local, com demonstração web do mesmo núcleo, que
-importa o ativos do projeto a base cadastral e aponta ativo
-legítima arquivondo fora do padrão: volume, horário e retorno
-estranhos. O log importado é dado sensível de operação alheia, então a
-regra de ouro da operação é simples: nada sai da máquina. A demo web
-faz zero requisição externa, e o desktop guarda o estado cifrado pelo
-cofre em `src/lib/cofre.ts`.
+## Subida da vitrine e do desktop
+Vitrine pelo Pages e aplicativo Electron empacotado na release. Antes de
+publicar, `npm test` verde e exemplo suspeito apontado por tamanho anomalo,
+entropia e conteudo embutido, sem renderizar nem executar o SVG analisado.
+Arquivo real de terceiro nunca vira exemplo publico.
 
-## Subir para conferir
+## Saude
+Uptime da pagina e do security.txt. Saude da varredura e continuar lendo o
+ativo como texto e bytes: SVG de 86 MB com instalador de 64 MB escondido,
+padrao da campanha CryRaster, precisa reprovar mesmo com assinatura forjada
+em nome conhecido.
 
-- Demo web: `npm run dev` para trabalhar, `npm run build:web` para o
-  pacote que vai ao Pages pelo `pages.yml`.
-- Desktop: `npm run dev:electron` compila o processo principal com
-  `tsc -p tsconfig.electron.json` e abre o aplicativo.
-- Pacote instalável: `npm run dist` gera AppImage e deb sem publicar
-  nada (`--publish never`); release de verdade sai pelo workflow
-  `release.yml` com os artefatos conferidos.
+## Diagnostico de veredito errado
+Falso limpo: confira teto de leitura de 2 MB por arquivo, entropia calculada
+sobre o trecho certo e assinatura de executavel procurada no conteudo
+decodificado. Falso perigoso: SVG legitimo grande por path detalhado nao e
+instalador; reproduza com exemplo sintetico e ajuste a regra com teste.
 
-Antes de qualquer subida, `npm run lint` e a suíte de testes do núcleo
-em `src/lib/__tests__/` precisam estar verdes, porque a linha de base
-por ativo é calculada em `src/lib/core.ts` e um desvio ali vira
-acusação errada contra uma pessoa.
+## Rollback
+Rollback da vitrine reverte o commit e republica pelo Pages; rollback do
+desktop retira a release defeituosa e republica a anterior com SBOM. Regra
+de deteccao que parou de pegar o padrao CryRaster nao volta como versao
+estavel sem aviso no CHANGELOG.
 
-## Sinais de saúde
-
-A demo é vigiada por `uptime.yml` (resposta e título) e o objetivo
-está em `docs/SLO.md`: 99% das verificações horárias, orçamento de
-erro de 1%. No desktop, saúde é importar um log conhecido e ver a
-mesma linha de base de sempre; guarde um log sintético de conferência
-para isso, nunca log real de cliente. Console silencioso na demo é
-cobrado por `npm run console-check`.
-
-## Diagnóstico por sintoma
-
-- Importação recusa o arquivo: leia o motivo nomeado pela validação em
-  `src/lib/validate.ts`. Formato de log muda entre fornecedores; a
-  correção é aceitar o formato novo com teste, não afrouxar a
-  validação até aceitar qualquer coisa.
-- Credencial normal marcada como desvio: reproduza com o log sintético
-  e confira a janela da linha de base em `src/lib/core.ts`. Feriado e
-  mutirão legítimo parecem abuso; o ajuste é na explicação do alerta,
-  para o operador julgar, e não em silenciar o sinal.
-- Aplicativo não abre após atualização: confira `electron/` e o
-  estado salvo em `src/lib/estadoArquivo.ts`. Estado incompatível se
-  migra com cópia de segurança, nunca se apaga o cofre do operador.
-- Demo no ar pedindo rede externa: é regressão grave de privacidade.
-  Tire a demo do ar pelo rollback e investigue fora do ar.
-
-## Voltar a versão
-
-Rollback da demo pela release anterior conforme `docs/ROLLBACK.md`;
-no desktop, o operador reinstala o pacote anterior e o cofre local
-permanece intacto, porque dado de investigação não é descartável em
-reversão. Versão com defeito de detecção ganha nota no CHANGELOG
-dizendo o período afetado, para quem auditou com ela saber.
-
-## Escalação
-
-O mantenedor é o responsável e o contato. Escala imediata por issue
-de alerta: vazamento ou pedido de rede externa, detecção acusando
-ativo errada em uso real, ou pacote de release divergente do
-código. Suspeita de segurança vai também pelo canal privado de
-`SECURITY.md`, sem anexar log real em issue pública em hipótese
-alguma: reproduza com dado sintético antes de escalar.
+## Escalacao e contatos
+Mantenedor: Manoel Victor Duarte. Ativo suspeito em pacote publicado escala
+para o mantenedor do pacote e para o registro, com o relatorio exportado;
+nunca execute o arquivo para confirmar na mao.
