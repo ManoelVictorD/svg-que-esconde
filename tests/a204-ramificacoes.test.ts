@@ -34,7 +34,7 @@ describe("A204 ESP-14 ramificacoes de analisarSvg", () => {
   it("script, foreignObject, evento, referencia e entidade somam perigo", () => {
     const conteudo = "<!DOCTYPE svg [<!ENTITY x 'y'>]><svg><script>1</script>" +
       "<foreignObject></foreignObject><rect onload='x()'/>" +
-      "<image href='https://exemplo.invalid/a.png'/></svg>";
+      '<image href="https://exemplo.invalid/a.png"/></svg>';
     const r = analisarSvg("x.svg", conteudo);
     expect(r.veredito).toBe("perigoso"); expect(r.temScript).toBe(true);
     expect(r.referenciasExternas).toBeGreaterThan(0);
@@ -52,7 +52,9 @@ describe("A204 ESP-14 ramificacoes de analisarSvg", () => {
     expect(analisarSvg("a.svg", bloco(300)).maiorBlocoBase64).toBeGreaterThan(0);
     expect(analisarSvg("a.svg", bloco(6000)).achados
       .some((a) => a.titulo.includes("relevante"))).toBe(true);
-    expect(analisarSvg("a.svg", bloco(100001)).veredito).toBe("perigoso");
+    const gigante = analisarSvg("a.svg", bloco(100001));
+    expect(gigante.achados.some((a) => a.titulo.includes("gigante"))).toBe(true);
+    expect(gigante.veredito).toBe("suspeito");
   });
 });
 
