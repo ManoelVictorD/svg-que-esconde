@@ -85,6 +85,28 @@ function verificarAtualizacoes(): void {
   });
 }
 
+// A204 ESP-08 (2027-01-01): anexacao de webview validada. O app nao
+// usa webview (webviewTag desligado na janela); se conteudo tentar
+// anexar uma, preload e preloadURL sao removidos, nodeIntegration e
+// forcado falso, contextIsolation, sandbox e webSecurity ficam
+// ligados e a anexacao e recusada, porque preload de webview roda
+// com integracao Node mesmo com o hospedeiro isolado. A guarda vale
+// para janela criada depois, via web-contents-created.
+function registrarGuardaWebview(contents: Electron.WebContents): void {
+  contents.on("will-attach-webview", (evento, webPreferences) => {
+    delete webPreferences.preload;
+    delete (webPreferences as Record<string, unknown>).preloadURL;
+    webPreferences.nodeIntegration = false;
+    webPreferences.contextIsolation = true;
+    webPreferences.sandbox = true;
+    webPreferences.webSecurity = true;
+    evento.preventDefault();
+  });
+}
+app.on("web-contents-created", (_evento, contents) => {
+  registrarGuardaWebview(contents);
+});
+
 function caminhoEstado(): string {
   const dir = app.getPath('userData');
   mkdirSync(dir, { recursive: true });
@@ -99,9 +121,11 @@ function criarJanela(): void {
       preload: join(__dirname, 'preload.js'),
       contextIsolation: true, nodeIntegration: false, sandbox: true,
       webSecurity: true, allowRunningInsecureContent: false,
+      webviewTag: false,
       partition: PARTICAO_SESSAO,
     },
   });
+  registrarGuardaWebview(janela.webContents);
   // A janela criada é a principal: só o webContents dela chama IPC.
   janelaPrincipal = janela;
   janela.on('closed', () => { if (janelaPrincipal === janela) janelaPrincipal = null; });

@@ -343,3 +343,32 @@ Cadeia referência, decisão e evidência (reforço de 31/12/2026, arsenal é pa
 | imputnet/helium (A108, 31/12) | superfície de navegador reduzida como decisão de segurança | CSP fechada, sem render do SVG suspeito, leitura só como texto |
 
 Referência pertinente sem aplicação reprova e corrige na mesma passada. N/A só por superfície inexistente, nomeado no log do projeto.
+
+## Passada ESP-08 a ESP-14 de 2027-01-01 (A204)
+
+HEAD base: 04468a2a6073c0b62f2a764a1f9a775e19bd8c28. Vereditos
+conferidos no codigo, nao no molde de documento.
+
+- ESP-08 Desktop: PASSA. Faltava a guarda de anexacao: agora a
+  janela declara webviewTag desligado e electron/main.ts registra
+  will-attach-webview na janela principal e em qualquer
+  webContents criado depois, removendo preload e preloadURL,
+  forcando nodeIntegration falso e mantendo contextIsolation,
+  sandbox e webSecurity, com recusa da anexacao. Prova em
+  tests/a204-ramificacoes.test.ts.
+- ESP-09 IoT/embarcado: N/A. Nenhum firmware ou aparelho neste
+  repo; a varredura e de arquivos no computador de quem usa.
+- ESP-10 Cloud/DevOps/SRE: PASSA. DiRT registrado em docs/SLO.md
+  com cenario de Release defeituosa e atualizacao fora do ar.
+- ESP-11 Seguranca ofensiva: N/A. Sem conta nem senha no produto;
+  o estado local nao tem login, logo nao ha bloqueio a exercitar.
+- ESP-12 AppSec: PASSA. Revisao de desenho registrada aqui: a
+  decisao de nunca confiar no renderer, validando o estado no
+  processo principal e gravando com 0600, foi conferida contra os
+  requisitos de integridade do estado e de nao vazar o log de
+  consultas; o desenho atende e nenhum achado ficou aberto.
+- ESP-13 Privacidade/LGPD: N/A. Sem controlador nem operador
+  tratando dado pessoal por conta de terceiros: tudo fica no disco
+  de quem usa, sem rede com o estado.
+- ESP-14 QA: PASSA. Ramificacoes de analisarSvg e formatarBytes
+  em tests/a204-ramificacoes.test.ts, inventario no cabecalho.

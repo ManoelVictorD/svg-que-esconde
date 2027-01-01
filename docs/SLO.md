@@ -37,3 +37,18 @@ audita para não confiar naquela leitura; impacto visível é o desvio
 sumindo do relatório ou o aplicativo sem abrir. Falha de conferência
 visual, de empacotamento ou de link vira issue da rotina, sem
 chamado, porque não engana nenhuma auditoria em curso.
+
+## Ensaio de recuperacao de desastre (DiRT, 2027-01-01)
+
+Servico em producao: o aplicativo desktop publicado em Releases e
+a pagina de apresentacao. Ensaio periodico planejado, a cada
+rotacao de especialistas: simular Release defeituosa e canal de
+atualizacao indisponivel, medindo a volta manual pela versao
+anterior e a preservacao do estado local gravado com permissao
+0600. Regras de engajamento escritas antes: emergencia real
+prevalece sobre o ensaio, janela de menor demanda, parada imediata
+se o ensaio ameacar o estado de quem usa. Comando e comunicacao
+exercitados junto, registro com hora e HEAD. Esperado contra
+observado: app abre, estado intacto, nenhuma requisicao com dado
+do estado. Achado vira correcao com dono e prazo e novo ensaio
+prova a correcao.
